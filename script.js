@@ -1,261 +1,280 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+document.addEventListener("DOMContentLoaded", function () {
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+    // ==============================
+    // NAVIGATION
+    // ==============================
 
-body {
-    min-height: 100vh;
-    padding: 30px 15px;
-    font-family: 'Inter', Arial, sans-serif;
-    background: linear-gradient(135deg, #e5f5eb, #f0f8f1, #e2f2e8);
-    color: #263c30;
-}
+    const homeSection = document.getElementById("homeSection");
+    const caesarSection = document.getElementById("caesarSection");
+    const vigenereSection = document.getElementById("vigenereSection");
 
-/* HEADER */
-header {
-    text-align: center;
-    margin-bottom: 25px;
-}
+    const homeBtn = document.getElementById("homeBtn");
+    const caesarBtn = document.getElementById("caesarBtn");
+    const vigenereBtn = document.getElementById("vigenereBtn");
 
-header h1 {
-    color: #347653;
-    font-size: 36px;
-    font-weight: 800;
-    margin-bottom: 8px;
-}
+    function showSection(section) {
+        homeSection.hidden = true;
+        caesarSection.hidden = true;
+        vigenereSection.hidden = true;
 
-header p {
-    color: #617568;
-    font-size: 15px;
-}
+        homeBtn.classList.remove("active");
+        caesarBtn.classList.remove("active");
+        vigenereBtn.classList.remove("active");
 
-/* NAVIGATION */
-.navigation {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 25px;
-}
+        section.hidden = false;
 
-.nav-button {
-    padding: 11px 20px;
-    border: 1px solid #c9dfd0;
-    border-radius: 9px;
-    background: #ffffff;
-    color: #347653;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.2s ease;
-}
-
-.nav-button:hover {
-    background: #e4f2e9;
-}
-
-.nav-button.active {
-    background: #347653;
-    color: white;
-    border-color: #347653;
-}
-
-/* MAIN CONTAINER */
-.container {
-    width: 100%;
-    max-width: 750px;
-    margin: 0 auto;
-    padding: 38px;
-    background: rgba(255, 255, 255, 0.95);
-    border: 1px solid #dcebe0;
-    border-radius: 22px;
-    box-shadow: 0 15px 45px rgba(43, 91, 62, 0.10);
-}
-
-/* PAGE SECTIONS */
-.page-section[hidden] {
-    display: none;
-}
-
-.page-section h2 {
-    color: #347653;
-    font-size: 25px;
-    margin-bottom: 10px;
-}
-
-.page-section > p {
-    color: #718176;
-    font-size: 14px;
-    margin-bottom: 25px;
-    line-height: 1.6;
-}
-
-/* HOME TOOL CARDS */
-.tool-options {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
-    margin-top: 25px;
-}
-
-.tool-card {
-    padding: 23px;
-    background: #f0f8f2;
-    border: 1px solid #d9eade;
-    border-radius: 14px;
-}
-
-.tool-card h3 {
-    color: #347653;
-    font-size: 18px;
-    margin-bottom: 10px;
-}
-
-.tool-card p {
-    color: #64776a;
-    font-size: 13px;
-    line-height: 1.6;
-    margin-bottom: 18px;
-}
-
-/* LABELS AND INPUTS */
-label {
-    display: block;
-    margin: 18px 0 8px;
-    color: #354b3d;
-    font-size: 14px;
-    font-weight: 600;
-}
-
-textarea,
-input {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #cfe0d4;
-    border-radius: 9px;
-    background: #f8fcf9;
-    color: #263c30;
-    font-family: inherit;
-    font-size: 14px;
-    outline: none;
-    transition: 0.2s ease;
-}
-
-textarea {
-    min-height: 125px;
-    resize: vertical;
-    line-height: 1.5;
-}
-
-input {
-    min-height: 43px;
-}
-
-textarea:focus,
-input:focus {
-    border-color: #438b64;
-    box-shadow: 0 0 0 3px rgba(67, 139, 100, 0.12);
-}
-
-textarea::placeholder,
-input::placeholder {
-    color: #9aaa9e;
-}
-
-textarea[readonly] {
-    background: #f0f6f1;
-}
-
-/* BUTTONS */
-button {
-    font-family: inherit;
-}
-
-button:not(:disabled) {
-    cursor: pointer;
-}
-
-.buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 18px;
-}
-
-.buttons button,
-.open-tool,
-.copy {
-    padding: 11px 18px;
-    border: none;
-    border-radius: 8px;
-    background: #347653;
-    color: white;
-    font-size: 13px;
-    font-weight: 600;
-    transition: 0.2s ease;
-}
-
-.buttons button:hover,
-.open-tool:hover,
-.copy:hover {
-    background: #286342;
-}
-
-.buttons .secondary {
-    background: #e7f1e9;
-    color: #347653;
-}
-
-.buttons .secondary:hover {
-    background: #d7e9dc;
-}
-
-.copy {
-    margin-top: 12px;
-    background: #438b64;
-}
-
-/* CREDITS */
-.credits {
-    margin-top: 35px;
-    padding-top: 18px;
-    border-top: 1px solid #e1ece4;
-    text-align: center;
-    color: #849489;
-    font-size: 12px;
-}
-
-/* MOBILE RESPONSIVENESS */
-@media (max-width: 600px) {
-    body {
-        padding: 20px 12px;
+        if (section === homeSection) {
+            homeBtn.classList.add("active");
+        } else if (section === caesarSection) {
+            caesarBtn.classList.add("active");
+        } else {
+            vigenereBtn.classList.add("active");
+        }
     }
 
-    header h1 {
-        font-size: 29px;
+    homeBtn.addEventListener("click", function () {
+        showSection(homeSection);
+    });
+
+    caesarBtn.addEventListener("click", function () {
+        showSection(caesarSection);
+    });
+
+    vigenereBtn.addEventListener("click", function () {
+        showSection(vigenereSection);
+    });
+
+    document.getElementById("openCaesar").addEventListener("click", function () {
+        showSection(caesarSection);
+    });
+
+    document.getElementById("openVigenere").addEventListener("click", function () {
+        showSection(vigenereSection);
+    });
+
+
+    // ==============================
+    // CAESAR CIPHER
+    // ==============================
+
+    const caesarInput = document.getElementById("caesarInput");
+    const caesarShift = document.getElementById("caesarShift");
+    const caesarResult = document.getElementById("caesarResult");
+
+    function caesarCipher(message, shift) {
+        let result = "";
+
+        for (let i = 0; i < message.length; i++) {
+            let code = message.charCodeAt(i);
+
+            if (code >= 65 && code <= 90) {
+                result += String.fromCharCode(
+                    ((code - 65 + shift + 26) % 26) + 65
+                );
+            } else if (code >= 97 && code <= 122) {
+                result += String.fromCharCode(
+                    ((code - 97 + shift + 26) % 26) + 97
+                );
+            } else {
+                result += message[i];
+            }
+        }
+
+        return result;
     }
 
-    .container {
-        padding: 23px;
+    function getCaesarShift() {
+        let value = caesarShift.value.trim();
+        let shift = Number(value);
+
+        if (
+            value === "" ||
+            !Number.isInteger(shift) ||
+            shift < 0 ||
+            shift > 25
+        ) {
+            alert("Please enter a whole number between 0 and 25!");
+            return null;
+        }
+
+        return shift;
     }
 
-    .tool-options {
-        grid-template-columns: 1fr;
+    // Caesar Encrypt
+    document.getElementById("caesarEncrypt").addEventListener("click", function () {
+        if (caesarInput.value.trim() === "") {
+            alert("Please enter a message!");
+            return;
+        }
+
+        let shift = getCaesarShift();
+
+        if (shift === null) return;
+
+        caesarResult.value = caesarCipher(caesarInput.value, shift);
+    });
+
+    // Caesar Decrypt
+    document.getElementById("caesarDecrypt").addEventListener("click", function () {
+        if (caesarInput.value.trim() === "") {
+            alert("Please enter a message!");
+            return;
+        }
+
+        let shift = getCaesarShift();
+
+        if (shift === null) return;
+
+        caesarResult.value = caesarCipher(caesarInput.value, -shift);
+    });
+
+    // Caesar Clear
+    document.getElementById("caesarClear").addEventListener("click", function () {
+        caesarInput.value = "";
+        caesarResult.value = "";
+        caesarShift.value = "1";
+    });
+
+
+    // ==============================
+    // VIGENÈRE CIPHER
+    // ==============================
+
+    const vigenereInput = document.getElementById("vigenereInput");
+    const vigenereKey = document.getElementById("vigenereKey");
+    const vigenereResult = document.getElementById("vigenereResult");
+
+    function vigenereCipher(message, secretKey, decrypting) {
+        let result = "";
+        let keyPosition = 0;
+
+        secretKey = secretKey.toLowerCase();
+
+        for (let i = 0; i < message.length; i++) {
+            let code = message.charCodeAt(i);
+
+            if (
+                (code >= 65 && code <= 90) ||
+                (code >= 97 && code <= 122)
+            ) {
+                let base = code >= 65 && code <= 90 ? 65 : 97;
+
+                let keyLetter = secretKey[keyPosition % secretKey.length];
+                let shift = keyLetter.charCodeAt(0) - 97;
+
+                if (decrypting) {
+                    shift = -shift;
+                }
+
+                let newCode = ((code - base + shift + 26) % 26) + base;
+
+                result += String.fromCharCode(newCode);
+
+                keyPosition++;
+            } else {
+                result += message[i];
+            }
+        }
+
+        return result;
     }
 
-    .navigation {
-        gap: 7px;
+    function checkVigenereInputs() {
+        if (vigenereInput.value.trim() === "") {
+            alert("Please enter a message!");
+            return false;
+        }
+
+        let secretKey = vigenereKey.value.trim();
+
+        if (secretKey === "") {
+            alert("Please enter a secret key!");
+            return false;
+        }
+
+        if (!/^[a-zA-Z]+$/.test(secretKey)) {
+            alert("Your key must contain letters only!");
+            return false;
+        }
+
+        return true;
     }
 
-    .nav-button {
-        padding: 10px 13px;
-        font-size: 12px;
+    // Vigenère Encrypt
+    document.getElementById("vigenereEncrypt").addEventListener("click", function () {
+        if (!checkVigenereInputs()) return;
+
+        vigenereResult.value = vigenereCipher(
+            vigenereInput.value,
+            vigenereKey.value.trim(),
+            false
+        );
+    });
+
+    // Vigenère Decrypt
+    document.getElementById("vigenereDecrypt").addEventListener("click", function () {
+        if (!checkVigenereInputs()) return;
+
+        vigenereResult.value = vigenereCipher(
+            vigenereInput.value,
+            vigenereKey.value.trim(),
+            true
+        );
+    });
+
+    // Vigenère Clear
+    document.getElementById("vigenereClear").addEventListener("click", function () {
+        vigenereInput.value = "";
+        vigenereResult.value = "";
+        vigenereKey.value = "";
+    });
+
+
+    // ==============================
+    // COPY BUTTONS
+    // ==============================
+
+    async function copyResult(resultBox) {
+        if (resultBox.value === "") {
+            alert("There is no result to copy!");
+            return;
+        }
+
+        try {
+            if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(resultBox.value);
+            } else {
+                let temporaryInput = document.createElement("textarea");
+
+                temporaryInput.value = resultBox.value;
+                temporaryInput.style.position = "fixed";
+                temporaryInput.style.opacity = "0";
+
+                document.body.appendChild(temporaryInput);
+                temporaryInput.select();
+
+                let copied = document.execCommand("copy");
+
+                temporaryInput.remove();
+
+                if (!copied) {
+                    throw new Error("Copy failed");
+                }
+            }
+
+            alert("Result copied successfully!");
+
+        } catch (error) {
+            alert("Copy failed. Please copy the result manually.");
+        }
     }
 
-    .buttons button {
-        flex: 1;
-    }
-}
+    document.getElementById("caesarCopy").addEventListener("click", function () {
+        copyResult(caesarResult);
+    });
+
+    document.getElementById("vigenereCopy").addEventListener("click", function () {
+        copyResult(vigenereResult);
+    });
+
+});
