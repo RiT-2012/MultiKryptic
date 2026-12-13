@@ -1,8 +1,6 @@
 document.addEventListener("DOMContentLoaded", function () {
 
-    // ==============================
-    // NAVIGATION
-    // ==============================
+  
 
     const homeSection = document.getElementById("homeSection");
     const caesarSection = document.getElementById("caesarSection");
@@ -53,9 +51,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
-    // ==============================
-    // CAESAR CIPHER
-    // ==============================
+
 
     const caesarInput = document.getElementById("caesarInput");
     const caesarShift = document.getElementById("caesarShift");
@@ -166,7 +162,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     shift = -shift;
                 }
 
-                let newCode = ((code - base + shift + 26) % 26) + base;
+                let newCode = ((code - base + shift + 26) % 26) + base + 1;
 
                 result += String.fromCharCode(newCode);
 
