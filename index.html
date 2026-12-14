@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">      
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MultiKryptic</title>
     <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
 
     <header>
@@ -17,7 +18,8 @@
     <nav class="navigation">
         <button type="button" class="nav-button active" id="homeBtn">Home</button>
         <button type="button" class="nav-button" id="caesarBtn">Caesar Cipher</button>
-        <button type="button" class="nav-button" id="vigenereBtn">Vigenère Cipher</button>
+        <button type="button" class="nav-button" id="vigenereBtn">Vignère Cipher</button>
+        <button type="button" class="nav-button" id="atbashBtn">Atbash Cipher</button>
     </nav>
 
     <main class="container">
@@ -39,6 +41,12 @@
                     <h3>Vignère Cipher</h3>
                     <p>Encrypt And Decrypt Messages Using A Secret Keyword.</p>
                     <button type="button" class="open-tool" id="openVigenere">Open Tool</button>
+                </div>
+
+                <div class="tool-card">
+                    <h3>Atbash Cipher</h3>
+                    <p>Encrypt And Decrypt Messages By Reversing The Letter.</p>
+                    <button type="button" class="open-tool" id="openAtbash">Open Tool</button>
                 </div>
 
             </div>
@@ -90,6 +98,27 @@
             <button type="button" id="vigenereCopy" class="copy">Copy Result</button>
         </section>
 
+        <!-- Atbash Cipher Section -->
+        <section id="atbashSection" class="page-section" hidden>
+            <h2>Atbash Cipher</h2>
+            <p>Encrypt Or Decrypt Messages By Reversing The Alphabet.</p>
+
+            <label for="atbashInput">Your Message</label>
+            <textarea id="atbashInput" placeholder="Enter your message..."></textarea>
+
+            <div class="buttons">
+                <button type="button" id="atbashEncrypt">Encrypt</button>
+                <button type="button" id="atbashDecrypt">Decrypt</button>
+                <button type="button" id="atbashClear" class="secondary">Clear</button>
+            </div>
+
+            <label for="atbashResult">Result</label>
+            <textarea id="atbashResult" placeholder="Your result will appear here..." readonly></textarea>
+
+            <button type="button" id="atbashCopy" class="copy">Copy Result</button>
+        </section>
+
+    
         <div class="credits">
             Made by: Ritwik &amp; Ragul For Innovation And Exploration
         </div>
@@ -97,5 +126,8 @@
     </main>
 
     <script src="script.js"></script>
+
 </body>
 </html>
+
+
