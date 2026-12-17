@@ -14,8 +14,6 @@ body {
     color: #263c30;
 }
 
-
-
 header {
     text-align: center;
     margin-bottom: 25px;
@@ -32,8 +30,6 @@ header p {
     color: #617568;
     font-size: 15px;
 }
-
-
 
 .navigation {
     display: flex;
@@ -65,8 +61,6 @@ header p {
     border-color: #347653;
 }
 
-
-
 .container {
     width: 100%;
     max-width: 750px;
@@ -77,8 +71,6 @@ header p {
     border-radius: 22px;
     box-shadow: 0 15px 45px rgba(43, 91, 62, 0.10);
 }
-
-
 
 .page-section[hidden] {
     display: none;
@@ -96,8 +88,6 @@ header p {
     margin-bottom: 25px;
     line-height: 1.6;
 }
-
-
 
 .tool-options {
     display: grid;
@@ -125,8 +115,6 @@ header p {
     line-height: 1.6;
     margin-bottom: 18px;
 }
-
-
 
 label {
     display: block;
@@ -174,8 +162,6 @@ input::placeholder {
 textarea[readonly] {
     background: #f0f6f1;
 }
-
-
 
 button {
     font-family: inherit;
@@ -225,8 +211,6 @@ button:not(:disabled) {
     background: #438b64;
 }
 
-
-
 .credits {
     margin-top: 35px;
     padding-top: 18px;
@@ -236,20 +220,7 @@ button:not(:disabled) {
     font-size: 12px;
 }
 
-
-
-@media (max-width: 750px) {
-
-    .tool-options {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-}
-
-
-
 @media (max-width: 600px) {
-
     body {
         padding: 20px 12px;
     }
@@ -278,5 +249,4 @@ button:not(:disabled) {
     .buttons button {
         flex: 1;
     }
-
 }
