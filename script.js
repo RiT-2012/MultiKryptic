@@ -1,31 +1,33 @@
 document.addEventListener("DOMContentLoaded", function () {
 
-    // ==============================
-    // NAVIGATION
-    // ==============================
+
 
     const homeSection = document.getElementById("homeSection");
     const caesarSection = document.getElementById("caesarSection");
     const vigenereSection = document.getElementById("vigenereSection");
     const atbashSection = document.getElementById("atbashSection");
+    const trimethiusSection = document.getElementById("trimethiusSection");
 
     const homeBtn = document.getElementById("homeBtn");
     const caesarBtn = document.getElementById("caesarBtn");
     const vigenereBtn = document.getElementById("vigenereBtn");
     const atbashBtn = document.getElementById("atbashBtn");
+    const trimethiusBtn = document.getElementById("trimethiusBtn");
 
     const sections = [
         homeSection,
         caesarSection,
         vigenereSection,
-        atbashSection
+        atbashSection,
+        trimethiusSection
     ];
 
     const navButtons = [
         homeBtn,
         caesarBtn,
         vigenereBtn,
-        atbashBtn
+        atbashBtn,
+        trimethiusBtn
     ];
 
     function showSection(section) {
@@ -63,6 +65,10 @@ document.addEventListener("DOMContentLoaded", function () {
         showSection(atbashSection);
     });
 
+    trimethiusBtn.addEventListener("click", function () {
+        showSection(trimethiusSection);
+    });
+
     document.getElementById("openCaesar").addEventListener("click", function () {
         showSection(caesarSection);
     });
@@ -75,10 +81,12 @@ document.addEventListener("DOMContentLoaded", function () {
         showSection(atbashSection);
     });
 
+    document.getElementById("openTrimethius").addEventListener("click", function () {
+        showSection(trimethiusSection);
+    });
 
-    // ==============================
-    // CAESAR CIPHER
-    // ==============================
+
+  
 
     const caesarInput = document.getElementById("caesarInput");
     const caesarShift = document.getElementById("caesarShift");
@@ -127,14 +135,15 @@ document.addEventListener("DOMContentLoaded", function () {
         ) {
 
             alert("Please enter a whole number between 0 and 25!");
-            return null;
 
+            return null;
         }
 
         return shift;
     }
 
-    // Caesar Encrypt
+
+
     document.getElementById("caesarEncrypt").addEventListener("click", function () {
 
         if (caesarInput.value.trim() === "") {
@@ -146,11 +155,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (shift === null) return;
 
-        caesarResult.value = caesarCipher(caesarInput.value, shift);
+        caesarResult.value = caesarCipher(
+            caesarInput.value,
+            shift
+        );
 
     });
 
-    // Caesar Decrypt
+
+
     document.getElementById("caesarDecrypt").addEventListener("click", function () {
 
         if (caesarInput.value.trim() === "") {
@@ -162,11 +175,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (shift === null) return;
 
-        caesarResult.value = caesarCipher(caesarInput.value, -shift);
+        caesarResult.value = caesarCipher(
+            caesarInput.value,
+            -shift
+        );
 
     });
 
-    // Caesar Clear
+    
+
     document.getElementById("caesarClear").addEventListener("click", function () {
 
         caesarInput.value = "";
@@ -176,9 +193,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
-    // ==============================
-    // VIGENÈRE CIPHER
-    // ==============================
+ 
 
     const vigenereInput = document.getElementById("vigenereInput");
     const vigenereKey = document.getElementById("vigenereKey");
@@ -189,7 +204,7 @@ document.addEventListener("DOMContentLoaded", function () {
         let result = "";
         let keyPosition = 0;
 
-        secretKey = secretKey.toLowerCase();
+        secretKey = secretKey.toUpperCase();
 
         for (let i = 0; i < message.length; i++) {
 
@@ -200,25 +215,25 @@ document.addEventListener("DOMContentLoaded", function () {
                 (code >= 97 && code <= 122)
             ) {
 
-                let base = code >= 65 && code <= 90 ? 65 : 97;
+                let base = (code >= 65 && code <= 90) ? 65 : 97;
 
                 let keyLetter = secretKey[keyPosition % secretKey.length];
 
-                let shift = keyLetter.charCodeAt(0) - 97;
+                let shift = keyLetter.charCodeAt(0) - 65;
 
-                let letterPosition = code - base;
+                let position = code - base;
 
                 if (decrypting) {
 
-                    letterPosition = (letterPosition - shift + 26) % 26;
+                    position = (position - shift + 26) % 26;
 
                 } else {
 
-                    letterPosition = (letterPosition + shift) % 26;
+                    position = (position + shift) % 26;
 
                 }
 
-                result += String.fromCharCode(letterPosition + base);
+                result += String.fromCharCode(position + base);
 
                 keyPosition++;
 
@@ -235,26 +250,33 @@ document.addEventListener("DOMContentLoaded", function () {
     function checkVigenereInputs() {
 
         if (vigenereInput.value.trim() === "") {
+
             alert("Please enter a message!");
+
             return false;
         }
 
         let secretKey = vigenereKey.value.trim();
 
         if (secretKey === "") {
+
             alert("Please enter a secret key!");
+
             return false;
         }
 
         if (!/^[a-zA-Z]+$/.test(secretKey)) {
+
             alert("Your key must contain letters only!");
+
             return false;
         }
 
         return true;
     }
 
-    // Vigenère Encrypt
+  
+
     document.getElementById("vigenereEncrypt").addEventListener("click", function () {
 
         if (!checkVigenereInputs()) return;
@@ -267,7 +289,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-    // Vigenère Decrypt
+
+
     document.getElementById("vigenereDecrypt").addEventListener("click", function () {
 
         if (!checkVigenereInputs()) return;
@@ -280,7 +303,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-    // Vigenère Clear
+  
+
     document.getElementById("vigenereClear").addEventListener("click", function () {
 
         vigenereInput.value = "";
@@ -290,9 +314,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
-    // ==============================
-    // ATBASH CIPHER
-    // ==============================
+
 
     const atbashInput = document.getElementById("atbashInput");
     const atbashResult = document.getElementById("atbashResult");
@@ -330,38 +352,40 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function atbashCipher(message) {
 
-        let val = message.split("");
-        let ciphered = [];
+        let result = "";
 
-        for (let i = 0; i < val.length; i++) {
+        for (let i = 0; i < message.length; i++) {
 
-            let letter = val[i].toLowerCase();
+            let letter = message[i].toLowerCase();
 
             if (!alphabet.includes(letter)) {
 
-                ciphered.push(val[i]);
+                result += message[i];
 
             } else {
 
-                let result = tools[letter];
+                let cipherLetter = tools[letter];
 
-                if (val[i] === val[i].toUpperCase()) {
-                    result = result.toUpperCase();
+                if (message[i] === message[i].toUpperCase()) {
+                    cipherLetter = cipherLetter.toUpperCase();
                 }
 
-                ciphered.push(result);
+                result += cipherLetter;
 
             }
         }
 
-        return ciphered.join("");
+        return result;
     }
 
-    // Atbash Encrypt
+ 
+
     document.getElementById("atbashEncrypt").addEventListener("click", function () {
 
         if (atbashInput.value.trim() === "") {
+
             alert("Please enter a message!");
+
             return;
         }
 
@@ -369,11 +393,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-    // Atbash Decrypt
+
+
     document.getElementById("atbashDecrypt").addEventListener("click", function () {
 
         if (atbashInput.value.trim() === "") {
+
             alert("Please enter a message!");
+
             return;
         }
 
@@ -381,7 +408,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-    // Atbash Clear
+   
+
     document.getElementById("atbashClear").addEventListener("click", function () {
 
         atbashInput.value = "";
@@ -390,14 +418,153 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
-    // ==============================
-    // COPY BUTTONS
-    // ==============================
+
+
+    const inp = document.getElementById("inp");
+    const res = document.getElementById("res");
+
+    const button = document.getElementById("button");
+    const decrypt = document.getElementById("decrypt");
+    const clear = document.getElementById("clear");
+
+    const trimethiusAlphabet = "abcdefghijklmnopqrstuvwxyz";
+
+    function nmod(n, d) {
+
+        return ((n % d) + d) % d;
+
+    }
+
+  
+
+    function cipher() {
+
+        let message = inp.value;
+
+        let result = "";
+        let shift = 0;
+
+        for (let i = 0; i < message.length; i++) {
+
+            let letter = message[i];
+            let lowerLetter = letter.toLowerCase();
+
+            if (trimethiusAlphabet.includes(lowerLetter)) {
+
+                let position = trimethiusAlphabet.indexOf(lowerLetter);
+
+                let newPosition = nmod(position + shift, 26);
+
+                let newLetter = trimethiusAlphabet[newPosition];
+
+                if (letter === letter.toUpperCase()) {
+                    newLetter = newLetter.toUpperCase();
+                }
+
+                result += newLetter;
+
+                shift++;
+
+            } else {
+
+                result += letter;
+
+            }
+        }
+
+        res.value = result;
+
+    }
+
+
+
+    function decipher() {
+
+        let message = inp.value;
+
+        let result = "";
+        let shift = 0;
+
+        for (let i = 0; i < message.length; i++) {
+
+            let letter = message[i];
+            let lowerLetter = letter.toLowerCase();
+
+            if (trimethiusAlphabet.includes(lowerLetter)) {
+
+                let position = trimethiusAlphabet.indexOf(lowerLetter);
+
+                let newPosition = nmod(position - shift, 26);
+
+                let newLetter = trimethiusAlphabet[newPosition];
+
+                if (letter === letter.toUpperCase()) {
+                    newLetter = newLetter.toUpperCase();
+                }
+
+                result += newLetter;
+
+                shift++;
+
+            } else {
+
+                result += letter;
+
+            }
+        }
+
+        res.value = result;
+
+    }
+
+    
+
+    button.addEventListener("click", function () {
+
+        if (inp.value.trim() === "") {
+
+            alert("Please enter a message!");
+
+            return;
+        }
+
+        cipher();
+
+    });
+
+  
+
+    decrypt.addEventListener("click", function () {
+
+        if (inp.value.trim() === "") {
+
+            alert("Please enter a message!");
+
+            return;
+        }
+
+        decipher();
+
+    });
+
+    
+
+    clear.addEventListener("click", function () {
+
+        inp.value = "";
+        res.value = "";
+
+    });
+
+
+
 
     async function copyResult(resultBox) {
 
         if (resultBox.value === "") {
+
             alert("There is no result to copy!");
+
             return;
         }
 
@@ -412,10 +579,12 @@ document.addEventListener("DOMContentLoaded", function () {
                 let temporaryInput = document.createElement("textarea");
 
                 temporaryInput.value = resultBox.value;
+
                 temporaryInput.style.position = "fixed";
                 temporaryInput.style.opacity = "0";
 
                 document.body.appendChild(temporaryInput);
+
                 temporaryInput.select();
 
                 let copied = document.execCommand("copy");
@@ -437,6 +606,9 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
+
+    
+
     document.getElementById("caesarCopy").addEventListener("click", function () {
         copyResult(caesarResult);
     });
@@ -447,6 +619,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
     document.getElementById("atbashCopy").addEventListener("click", function () {
         copyResult(atbashResult);
+    });
+
+    document.getElementById("trimethiusCopy").addEventListener("click", function () {
+        copyResult(res);
     });
 
 });
