@@ -1,7 +1,5 @@
 document.addEventListener("DOMContentLoaded", function () {
 
-
-
     const homeSection = document.getElementById("homeSection");
     const caesarSection = document.getElementById("caesarSection");
     const vigenereSection = document.getElementById("vigenereSection");
@@ -86,8 +84,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
-  
-
     const caesarInput = document.getElementById("caesarInput");
     const caesarShift = document.getElementById("caesarShift");
     const caesarResult = document.getElementById("caesarResult");
@@ -142,8 +138,6 @@ document.addEventListener("DOMContentLoaded", function () {
         return shift;
     }
 
-
-
     document.getElementById("caesarEncrypt").addEventListener("click", function () {
 
         if (caesarInput.value.trim() === "") {
@@ -161,8 +155,6 @@ document.addEventListener("DOMContentLoaded", function () {
         );
 
     });
-
-
 
     document.getElementById("caesarDecrypt").addEventListener("click", function () {
 
@@ -182,8 +174,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-    
-
     document.getElementById("caesarClear").addEventListener("click", function () {
 
         caesarInput.value = "";
@@ -192,8 +182,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-
- 
 
     const vigenereInput = document.getElementById("vigenereInput");
     const vigenereKey = document.getElementById("vigenereKey");
@@ -250,32 +238,24 @@ document.addEventListener("DOMContentLoaded", function () {
     function checkVigenereInputs() {
 
         if (vigenereInput.value.trim() === "") {
-
             alert("Please enter a message!");
-
             return false;
         }
 
         let secretKey = vigenereKey.value.trim();
 
         if (secretKey === "") {
-
             alert("Please enter a secret key!");
-
             return false;
         }
 
         if (!/^[a-zA-Z]+$/.test(secretKey)) {
-
             alert("Your key must contain letters only!");
-
             return false;
         }
 
         return true;
     }
-
-  
 
     document.getElementById("vigenereEncrypt").addEventListener("click", function () {
 
@@ -289,8 +269,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-
-
     document.getElementById("vigenereDecrypt").addEventListener("click", function () {
 
         if (!checkVigenereInputs()) return;
@@ -303,8 +281,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-  
-
     document.getElementById("vigenereClear").addEventListener("click", function () {
 
         vigenereInput.value = "";
@@ -312,8 +288,6 @@ document.addEventListener("DOMContentLoaded", function () {
         vigenereKey.value = "";
 
     });
-
-
 
 
     const atbashInput = document.getElementById("atbashInput");
@@ -378,37 +352,27 @@ document.addEventListener("DOMContentLoaded", function () {
         return result;
     }
 
- 
-
     document.getElementById("atbashEncrypt").addEventListener("click", function () {
 
         if (atbashInput.value.trim() === "") {
-
             alert("Please enter a message!");
-
             return;
         }
 
         atbashResult.value = atbashCipher(atbashInput.value);
 
     });
-
-
 
     document.getElementById("atbashDecrypt").addEventListener("click", function () {
 
         if (atbashInput.value.trim() === "") {
-
             alert("Please enter a message!");
-
             return;
         }
 
         atbashResult.value = atbashCipher(atbashInput.value);
 
     });
-
-   
 
     document.getElementById("atbashClear").addEventListener("click", function () {
 
@@ -418,29 +382,22 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
-
-
     const inp = document.getElementById("inp");
     const res = document.getElementById("res");
 
-    const button = document.getElementById("button");
-    const decrypt = document.getElementById("decrypt");
-    const clear = document.getElementById("clear");
+    const trimethiusEncryptBtn = document.getElementById("button");
+    const trimethiusDecryptBtn = document.getElementById("decrypt");
+    const trimethiusClearBtn = document.getElementById("clear");
 
     const trimethiusAlphabet = "abcdefghijklmnopqrstuvwxyz";
 
     function nmod(n, d) {
-
         return ((n % d) + d) % d;
-
     }
-
-  
 
     function cipher() {
 
         let message = inp.value;
-
         let result = "";
         let shift = 0;
 
@@ -473,15 +430,11 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         res.value = result;
-
     }
-
-
 
     function decipher() {
 
         let message = inp.value;
-
         let result = "";
         let shift = 0;
 
@@ -514,17 +467,12 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         res.value = result;
-
     }
 
-    
-
-    button.addEventListener("click", function () {
+    trimethiusEncryptBtn.addEventListener("click", function () {
 
         if (inp.value.trim() === "") {
-
             alert("Please enter a message!");
-
             return;
         }
 
@@ -532,14 +480,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-  
-
-    decrypt.addEventListener("click", function () {
+    trimethiusDecryptBtn.addEventListener("click", function () {
 
         if (inp.value.trim() === "") {
-
             alert("Please enter a message!");
-
             return;
         }
 
@@ -547,9 +491,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-    
-
-    clear.addEventListener("click", function () {
+    trimethiusClearBtn.addEventListener("click", function () {
 
         inp.value = "";
         res.value = "";
@@ -557,14 +499,10 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
-
-
     async function copyResult(resultBox) {
 
         if (resultBox.value === "") {
-
             alert("There is no result to copy!");
-
             return;
         }
 
@@ -579,12 +517,10 @@ document.addEventListener("DOMContentLoaded", function () {
                 let temporaryInput = document.createElement("textarea");
 
                 temporaryInput.value = resultBox.value;
-
                 temporaryInput.style.position = "fixed";
                 temporaryInput.style.opacity = "0";
 
                 document.body.appendChild(temporaryInput);
-
                 temporaryInput.select();
 
                 let copied = document.execCommand("copy");
@@ -605,9 +541,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
         }
     }
-
-
-    
 
     document.getElementById("caesarCopy").addEventListener("click", function () {
         copyResult(caesarResult);
