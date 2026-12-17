@@ -1,9 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>MultiKryptic</title>
+
     <link rel="stylesheet" href="styles.css">
 </head>
 
@@ -14,118 +17,320 @@
         <p>A Collection Of Encryption And Decryption Tools</p>
     </header>
 
-    <!-- Navigation -->
+
+   
     <nav class="navigation">
-        <button type="button" class="nav-button active" id="homeBtn">Home</button>
-        <button type="button" class="nav-button" id="caesarBtn">Caesar Cipher</button>
-        <button type="button" class="nav-button" id="vigenereBtn">Vignère Cipher</button>
-        <button type="button" class="nav-button" id="atbashBtn">Atbash Cipher</button>
+
+        <button type="button" class="nav-button active" id="homeBtn">
+            Home
+        </button>
+
+        <button type="button" class="nav-button" id="caesarBtn">
+            Caesar Cipher
+        </button>
+
+        <button type="button" class="nav-button" id="vigenereBtn">
+            Vigenère Cipher
+        </button>
+
+        <button type="button" class="nav-button" id="atbashBtn">
+            Atbash Cipher
+        </button>
+
+        <button type="button" class="nav-button" id="trimethiusBtn">
+            Trimethius Cipher
+        </button>
+
     </nav>
+
 
     <main class="container">
 
-        <!-- Home Section -->
+
         <section id="homeSection" class="page-section">
+
             <h2>Greetings From MultiKryptic!</h2>
+
             <p>Choose An Encryption Tool To Test.</p>
 
             <div class="tool-options">
 
                 <div class="tool-card">
                     <h3>Caesar Cipher</h3>
-                    <p>Encrypt And Decrypt Messages Using A Shift Number.</p>
-                    <button type="button" class="open-tool" id="openCaesar">Open Tool</button>
+
+                    <p>
+                        Encrypt And Decrypt Messages Using A Shift Number.
+                    </p>
+
+                    <button type="button" class="open-tool" id="openCaesar">
+                        Open Tool
+                    </button>
                 </div>
 
+
                 <div class="tool-card">
-                    <h3>Vignère Cipher</h3>
-                    <p>Encrypt And Decrypt Messages Using A Secret Keyword.</p>
-                    <button type="button" class="open-tool" id="openVigenere">Open Tool</button>
+                    <h3>Vigenère Cipher</h3>
+
+                    <p>
+                        Encrypt And Decrypt Messages Using A Secret Keyword.
+                    </p>
+
+                    <button type="button" class="open-tool" id="openVigenere">
+                        Open Tool
+                    </button>
                 </div>
+
 
                 <div class="tool-card">
                     <h3>Atbash Cipher</h3>
-                    <p>Encrypt And Decrypt Messages By Reversing The Letter.</p>
-                    <button type="button" class="open-tool" id="openAtbash">Open Tool</button>
+
+                    <p>
+                        Encrypt And Decrypt Messages By Reversing The Alphabet.
+                    </p>
+
+                    <button type="button" class="open-tool" id="openAtbash">
+                        Open Tool
+                    </button>
+                </div>
+
+
+                <div class="tool-card">
+                    <h3>Trimethius Cipher</h3>
+
+                    <p>
+                        Encrypt And Decrypt Messages Using Progressive Alphabet Shifts.
+                    </p>
+
+                    <button type="button" class="open-tool" id="openTrimethius">
+                        Open Tool
+                    </button>
                 </div>
 
             </div>
+
         </section>
 
-        <!-- Caesar Cipher Section -->
+
+    
         <section id="caesarSection" class="page-section" hidden>
+
             <h2>Caesar Cipher</h2>
+
             <p>Encrypt Or Decrypt Messages Using A Shift Number.</p>
 
             <label for="caesarInput">Your Message</label>
-            <textarea id="caesarInput" placeholder="Enter your message..."></textarea>
+
+            <textarea
+                id="caesarInput"
+                placeholder="Enter your message..."
+            ></textarea>
+
 
             <label for="caesarShift">Shift Number (0-25)</label>
-            <input type="number" id="caesarShift" value="1" min="0" max="25">
+
+            <input
+                type="number"
+                id="caesarShift"
+                value="1"
+                min="0"
+                max="25"
+            >
+
 
             <div class="buttons">
-                <button type="button" id="caesarEncrypt">Encrypt</button>
-                <button type="button" id="caesarDecrypt">Decrypt</button>
-                <button type="button" id="caesarClear" class="secondary">Clear</button>
+
+                <button type="button" id="caesarEncrypt">
+                    Encrypt
+                </button>
+
+                <button type="button" id="caesarDecrypt">
+                    Decrypt
+                </button>
+
+                <button type="button" id="caesarClear" class="secondary">
+                    Clear
+                </button>
+
             </div>
 
-            <label for="caesarResult">Result</label>
-            <textarea id="caesarResult" placeholder="Your result will appear here..." readonly></textarea>
 
-            <button type="button" id="caesarCopy" class="copy">Copy Result</button>
+            <label for="caesarResult">Result</label>
+
+            <textarea
+                id="caesarResult"
+                placeholder="Your result will appear here..."
+                readonly
+            ></textarea>
+
+            <button type="button" id="caesarCopy" class="copy">
+                Copy Result
+            </button>
+
         </section>
 
-        <!-- Vigenère Cipher Section -->
+
+        
         <section id="vigenereSection" class="page-section" hidden>
-            <h2>Vignère Cipher</h2>
+
+            <h2>Vigenère Cipher</h2>
+
             <p>Encrypt Or Decrypt Messages Using A Secret Keyword.</p>
 
             <label for="vigenereInput">Your Message</label>
-            <textarea id="vigenereInput" placeholder="Enter your message..."></textarea>
+
+            <textarea
+                id="vigenereInput"
+                placeholder="Enter your message..."
+            ></textarea>
+
 
             <label for="vigenereKey">Secret Key</label>
-            <input type="text" id="vigenereKey" placeholder="Enter a keyword">
+
+            <input
+                type="text"
+                id="vigenereKey"
+                placeholder="Enter a keyword"
+            >
+
 
             <div class="buttons">
-                <button type="button" id="vigenereEncrypt">Encrypt</button>
-                <button type="button" id="vigenereDecrypt">Decrypt</button>
-                <button type="button" id="vigenereClear" class="secondary">Clear</button>
+
+                <button type="button" id="vigenereEncrypt">
+                    Encrypt
+                </button>
+
+                <button type="button" id="vigenereDecrypt">
+                    Decrypt
+                </button>
+
+                <button type="button" id="vigenereClear" class="secondary">
+                    Clear
+                </button>
+
             </div>
+
 
             <label for="vigenereResult">Result</label>
-            <textarea id="vigenereResult" placeholder="Your result will appear here..." readonly></textarea>
 
-            <button type="button" id="vigenereCopy" class="copy">Copy Result</button>
+            <textarea
+                id="vigenereResult"
+                placeholder="Your result will appear here..."
+                readonly
+            ></textarea>
+
+            <button type="button" id="vigenereCopy" class="copy">
+                Copy Result
+            </button>
+
         </section>
 
-        <!-- Atbash Cipher Section -->
+
         <section id="atbashSection" class="page-section" hidden>
+
             <h2>Atbash Cipher</h2>
-            <p>Encrypt Or Decrypt Messages By Reversing The Letter.</p>
+
+            <p>Encrypt Or Decrypt Messages By Reversing The Alphabet.</p>
 
             <label for="atbashInput">Your Message</label>
-            <textarea id="atbashInput" placeholder="Enter your message..."></textarea>
+
+            <textarea
+                id="atbashInput"
+                placeholder="Enter your message..."
+            ></textarea>
+
 
             <div class="buttons">
-                <button type="button" id="atbashEncrypt">Encrypt</button>
-                <button type="button" id="atbashDecrypt">Decrypt</button>
-                <button type="button" id="atbashClear" class="secondary">Clear</button>
+
+                <button type="button" id="atbashEncrypt">
+                    Encrypt
+                </button>
+
+                <button type="button" id="atbashDecrypt">
+                    Decrypt
+                </button>
+
+                <button type="button" id="atbashClear" class="secondary">
+                    Clear
+                </button>
+
             </div>
 
-            <label for="atbashResult">Result</label>
-            <textarea id="atbashResult" placeholder="Your result will appear here..." readonly></textarea>
 
-            <button type="button" id="atbashCopy" class="copy">Copy Result</button>
+            <label for="atbashResult">Result</label>
+
+            <textarea
+                id="atbashResult"
+                placeholder="Your result will appear here..."
+                readonly
+            ></textarea>
+
+            <button type="button" id="atbashCopy" class="copy">
+                Copy Result
+            </button>
+
         </section>
 
-    
+
+        <section id="trimethiusSection" class="page-section" hidden>
+
+            <h2>Trimethius Cipher</h2>
+
+            <p>
+                Encrypt And Decrypt Messages Using Progressive Alphabet Shifts.
+            </p>
+
+            <label for="inp">Your Message</label>
+
+            <textarea
+                id="inp"
+                placeholder="Enter your message..."
+            ></textarea>
+
+
+            <div class="buttons">
+
+                <button type="button" id="button">
+                    Encrypt
+                </button>
+
+                <button type="button" id="decrypt">
+                    Decrypt
+                </button>
+
+                <button type="button" id="clear" class="secondary">
+                    Clear
+                </button>
+
+            </div>
+
+
+            <label for="res">Result</label>
+
+            <textarea
+                id="res"
+                placeholder="Your result will appear here..."
+                readonly
+            ></textarea>
+
+            <button type="button" id="trimethiusCopy" class="copy">
+                Copy Result
+            </button>
+
+        </section>
+
+
         <div class="credits">
+
             Made by: Ritwik &amp; Ragul For Innovation And Exploration
+
         </div>
 
     </main>
 
+
+   
     <script src="script.js"></script>
 
 </body>
+
 </html>
