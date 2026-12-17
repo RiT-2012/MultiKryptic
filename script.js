@@ -1,5 +1,8 @@
 document.addEventListener("DOMContentLoaded", function () {
 
+    // ==============================
+    // NAVIGATION
+    // ==============================
 
     const homeSection = document.getElementById("homeSection");
     const caesarSection = document.getElementById("caesarSection");
@@ -200,15 +203,22 @@ document.addEventListener("DOMContentLoaded", function () {
                 let base = code >= 65 && code <= 90 ? 65 : 97;
 
                 let keyLetter = secretKey[keyPosition % secretKey.length];
+
                 let shift = keyLetter.charCodeAt(0) - 97;
 
+                let letterPosition = code - base;
+
                 if (decrypting) {
-                    shift = -shift;
+
+                    letterPosition = (letterPosition - shift + 26) % 26;
+
+                } else {
+
+                    letterPosition = (letterPosition + shift) % 26;
+
                 }
 
-                let newCode = ((code - base + shift + 26) % 26) + base;
-
-                result += String.fromCharCode(newCode);
+                result += String.fromCharCode(letterPosition + base);
 
                 keyPosition++;
 
