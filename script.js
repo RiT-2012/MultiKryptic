@@ -206,7 +206,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     shift = -shift;
                 }
 
-                let newCode = ((code - base + shift + 26) % 26) + base + 1;
+                let newCode = ((code - base + shift + 26) % 26) + base;
 
                 result += String.fromCharCode(newCode);
 
